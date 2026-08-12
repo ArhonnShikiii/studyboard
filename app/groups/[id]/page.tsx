@@ -1,34 +1,17 @@
-import TaskItem from "@/components/TaskItem";
-import { getGroupById } from "@/lib/data";
+import GroupCard from "@/components/GroupCard";
+import { getGroups } from "@/lib/data";
 
-function getTasks(id: string) {
-    const group = getGroupById(id);
-    return group ? group.tasks : [];
-}
-
-export default async function GroupPage({
-    params,
-}: {
-    params: Promise<{ id: string }>;
-}) {
-    const { id } = await params;
-
-    const group = getGroupById(id);
-    const tasks = getTasks(id);
-
-    console.log(group);
-
+export default async function GroupPage(){
+    const groups = await getGroups();
+    
     return (
         <div>
-            <h1>{group?.name}</h1>
-
-            <h2>{group?.subject}</h2>
-
-            <h3>{group?.memberCount}</h3>
-
-            {tasks.map((task) => (
-                <TaskItem key={task.id} task={task} />
-            ))}
+            <h1 className="text-3xl font-bold">All Groups</h1>
+            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {groups.map((group) => (
+                    <GroupCard key={group.id} group={group} />
+                ))}
+            </div>
         </div>
     );
 }

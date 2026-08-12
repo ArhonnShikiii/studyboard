@@ -1,7 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { Task } from "@/lib/data";
+
+type Task = {
+  id: number;
+  title: string;
+  done: boolean;
+};
 
 export default function TaskItem({ task }: { task: Task }) {
   const [done, setDone] = useState(task.done);
@@ -11,7 +16,7 @@ export default function TaskItem({ task }: { task: Task }) {
       <input
         type="checkbox"
         checked={done}
-        onChange={() => setDone(!done)}
+        onChange={() => setDone((current) => !current)}
         className="h-4 w-4"
       />
 
